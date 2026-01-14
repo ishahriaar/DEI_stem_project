@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEI Initiative at JKU</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-top: 80px;
+            padding-bottom: 50px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .dei-symbol {
+            position: fixed;
+            font-size: 80px;
+            opacity: 0.05;
+            pointer-events: none;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-center {
+            flex: 1;
+            text-align: center;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            min-height: calc(100vh - 130px);
+            margin: 0 auto;
+        }
+
+        .content-wrapper {
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .brochure-viewer {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .navigation {
+            display: none;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 150px);
+            min-height: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-arrow:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-arrow.prev {
+            left: 20px;
+        }
+
+        .nav-arrow.next {
+            right: 20px;
+        }
+
+        .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .nav-arrow:disabled:hover {
+            transform: translateY(-50%) scale(1);
+        }
+
+        .brochure-page {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .brochure-page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .page-indicator {
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .info-section {
+            display: none;
+        }
+
+        .info-section.active {
+            display: block;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .team-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .team-role {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            text-align: center;
+            box-shadow: 0 -2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .footer p {
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .footer .heart {
+            color: #f5576c;
+            font-size: 1rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .brochure-viewer {
+                padding: 20px;
+            }
+
+            .navbar {
+                padding: 12px 20px;
+            }
+
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+
+            .navbar-center {
+                width: 100%;
+                order: 3;
+                font-size: 0.85rem;
+                margin-top: 5px;
+            }
+
+            .navbar-links {
+                gap: 10px;
+            }
+
+            .navbar-links a {
+                padding: 6px 15px;
+                font-size: 0.9rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-container {
+                height: calc(100vh - 220px);
+                min-height: 400px;
+            }
+
+            .nav-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .nav-arrow.prev {
+                left: 10px;
+            }
+
+            .nav-arrow.next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- DEI Background Graphics -->
+    <div class="dei-symbol" style="top: 10%; left: 5%;">🤝</div>
+    <div class="dei-symbol" style="top: 60%; right: 10%; animation-delay: -5s;">🌍</div>
+    <div class="dei-symbol" style="bottom: 15%; left: 15%; animation-delay: -10s;">✨</div>
+    <div class="dei-symbol" style="top: 40%; right: 5%; animation-delay: -7s;">💡</div>
+    <div class="dei-symbol" style="bottom: 40%; left: 50%; animation-delay: -3s;">🎯</div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-brand">Addressing Resistance Towards DEI in STEM</div>
+        <!-- <div class="navbar-center">Exploring Perceptions of DEI in the JKU Community</div> -->
+        <div class="navbar-links">
+            <a href="#" class="active" onclick="showSection('home'); return false;">Home</a>
+            <a href="#" onclick="showSection('info'); return false;">Info</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Home Section -->
+            <div id="home-section" class="home-section">
+                <div class="brochure-viewer">
+                    <div class="navigation">
+                        <button class="nav-btn active" onclick="showPage(1)">Page 1</button>
+                        <button class="nav-btn" onclick="showPage(2)">Page 2</button>
+                    </div>
+
+                    <div class="image-container">
+                        <button class="nav-arrow prev" onclick="prevPage()" id="prevBtn">←</button>
+                        <img src="1.png" 
+                             alt="DEI Brochure Page 1" 
+                             class="brochure-page active" 
+                             id="page1">
+                        <img src="2.png" 
+                             alt="DEI Brochure Page 2" 
+                             class="brochure-page" 
+                             id="page2">
+                        <button class="nav-arrow next" onclick="nextPage()" id="nextBtn">→</button>
+                    </div>
+
+                    <div class="page-indicator">
+                        <span id="current-page">Page 1 of 2</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div id="info-section" class="info-section">
+                <div class="header">
+                    <h1>Our Team</h1>
+                    <p>Meet the people behind this DEI initiative</p>
+                </div>
+
+                <div class="brochure-viewer">
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <img src="https://via.placeholder.com/150" alt="Shahriar Amin" class="team-photo">
+                            <div class="team-name">Shahriar Amin</div>
+                            <div class="team-role">Team Member</div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://via.placeholder.com/150" alt="Team Member 2" class="team-photo">
+                            <div class="team-name">Team Member 2</div>
+                            <div class="team-role">Researcher</div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://via.placeholder.com/150" alt="Team Member 3" class="team-photo">
+                            <div class="team-name">Team Member 3</div>
+                            <div class="team-role">Data Analyst</div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://via.placeholder.com/150" alt="Team Member 4" class="team-photo">
+                            <div class="team-name">Team Member 4</div>
+                            <div class="team-role">Designer</div>
+                        </div>
+                        <div class="team-member">
+                            <img src="https://via.placeholder.com/150" alt="Team Member 5" class="team-photo">
+                            <div class="team-name">Team Member 5</div>
+                            <div class="team-role">Communications</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with <span class="heart">♥</span></p>
+    </footer>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 2;
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage === totalPages;
+        }
+
+        function showPage(pageNum) {
+            currentPage = pageNum;
+            const pages = document.querySelectorAll('.brochure-page');
+            const indicator = document.getElementById('current-page');
+
+            pages.forEach((page, index) => {
+                if (index + 1 === pageNum) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+
+            indicator.textContent = `Page ${pageNum} of ${totalPages}`;
+            updateButtons();
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                showPage(currentPage + 1);
+            }
+        }
+
+        function prevPage() {
+            if (currentPage > 1) {
+                showPage(currentPage - 1);
+            }
+        }
+
+        function showSection(section) {
+            const homeSection = document.getElementById('home-section');
+            const infoSection = document.getElementById('info-section');
+            const navLinks = document.querySelectorAll('.navbar-links a');
+
+            if (section === 'home') {
+                homeSection.style.display = 'block';
+                infoSection.classList.remove('active');
+                navLinks[0].classList.add('active');
+                navLinks[1].classList.remove('active');
+            } else {
+                homeSection.style.display = 'none';
+                infoSection.classList.add('active');
+                navLinks[0].classList.remove('active');
+                navLinks[1].classList.add('active');
+            }
+        }
+
+        // Initialize buttons on page load
+        window.addEventListener('load', updateButtons);
+    </script>
+</body>
+</html>
